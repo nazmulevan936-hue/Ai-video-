@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C1426"/>
+      <stop offset="100%" stop-color="#05080F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="96" y1="140" x2="416" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCD378"/>
+      <stop offset="55%" stop-color="#F5B942"/>
+      <stop offset="100%" stop-color="#EA7C1E"/>
+    </linearGradient>
+    <linearGradient id="peakShadow" x1="120" y1="220" x2="380" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2F4D"/>
+      <stop offset="100%" stop-color="#0B1322"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="188" stroke="#F5B942" stroke-opacity="0.18" stroke-width="2"/>
+  <path d="M96 364L198 192L254 274L322 158L416 364H96Z" fill="url(#peakShadow)"/>
+  <path d="M198 192L254 274L322 158L416 364H356L318 274L276 344L254 312L218 364H156L198 192Z" fill="url(#gold)" fill-opacity="0.92"/>
+  <path d="M236 276L294 312L236 348V276Z" fill="#060911"/>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "name": "Remix Andes AI Video Studio",
+  "description": "Mobile-first AI \u0026 procedural documentary video studio with 11 visual styles, free browser voice synthesis, animated scenes, timeline editing, and real MP4 export.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

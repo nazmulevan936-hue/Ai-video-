@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" class="dark" style="background-color:#060911;color:#f1f5fb;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Andes AI Video Studio</title>
+    <meta name="description" content="Mobile-first one-click documentary & animation video studio supporting English and Bengali narration, 11 visual styles, procedural animation, and real MP4 export." />
+    <meta property="og:title" content="Andes AI Video Studio" />
+    <meta property="og:description" content="Mobile-first one-click documentary & animation video studio supporting English and Bengali narration, 11 visual styles, procedural animation, and real MP4 export." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#060911" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Andes Studio" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: #060911;
+        color: #f1f5fb;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      }
+      @keyframes andes-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .andes-boot-loader {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 24px;
+        text-align: center;
+        background: #060911;
+        color: #f1f5fb;
+      }
+      .andes-boot-ring {
+        width: 34px;
+        height: 34px;
+        border-radius: 9999px;
+        border: 3px solid #1d2942;
+        border-top-color: #f5b942;
+        animation: andes-spin 0.85s linear infinite;
+      }
+      .andes-boot-title {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .andes-boot-sub {
+        font-size: 12px;
+        color: #94a3b8;
+        max-width: 320px;
+        line-height: 1.5;
+      }
+      .andes-boot-btn {
+        margin-top: 8px;
+        padding: 10px 18px;
+        border-radius: 8px;
+        border: none;
+        background: #f5b942;
+        color: #060911;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body class="bg-[#060911] text-[#F1F5FB] antialiased selection:bg-[#F5B942]/30 selection:text-[#FBE2A4]">
+    <div id="root">
+      <div class="andes-boot-loader" id="andes-boot-splash">
+        <div class="andes-boot-ring" aria-hidden="true"></div>
+        <div class="andes-boot-title">Andes AI Video Studio</div>
+        <div class="andes-boot-sub">Loading video studio interface…</div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var shown = false;
+        function showBootError(title, detail) {
+          if (shown) return;
+          var root = document.getElementById('root');
+          if (!root) return;
+          // Only overwrite if React has not mounted yet
+          if (root.children.length > 0 && !document.getElementById('andes-boot-splash')) return;
+          shown = true;
+          var box = document.createElement('div');
+          box.className = 'andes-boot-loader';
+          var h = document.createElement('div');
+          h.className = 'andes-boot-title';
+          h.style.color = '#fcd378';
+          h.textContent = title;
+          var p = document.createElement('div');
+          p.className = 'andes-boot-sub';
+          p.textContent = detail || 'A startup error occurred on this browser.';
+          var btn = document.createElement('button');
+          btn.className = 'andes-boot-btn';
+          btn.textContent = 'Reload Studio';
+          btn.onclick = function () {
+            if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                regs.forEach(function (r) { try { r.unregister(); } catch (e) {} });
+                window.location.reload();
+              }).catch(function () { window.location.reload(); });
+            } else {
+              window.location.reload();
+            }
+          };
+          box.appendChild(h);
+          box.appendChild(p);
+          box.appendChild(btn);
+          root.innerHTML = '';
+          root.appendChild(box);
+        }
+        window.addEventListener('error', function (ev) {
+          var msg = (ev && ev.message) ? ev.message : 'Script error while starting Andes Studio.';
+          showBootError('Andes Studio could not start', msg);
+        });
+        window.addEventListener('unhandledrejection', function (ev) {
+          var r = ev && ev.reason;
+          var msg = r ? (r.message || String(r)) : 'Unexpected startup error.';
+          // Ignore harmless serviceWorker rejection
+          if (/service\s*worker|workbox/i.test(msg)) return;
+          showBootError('Andes Studio startup interrupted', msg);
+        });
+        // If React still hasn't replaced the splash after 12 seconds, offer recovery
+        window.setTimeout(function () {
+          if (document.getElementById('andes-boot-splash')) {
+            showBootError(
+              'Still loading Andes Studio',
+              'If your connection is slow or Safari cached an older version, tap Reload Studio to clear cached scripts and retry.'
+            );
+          }
+        }, 12000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
